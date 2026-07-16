@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpendSmart — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">💰 SpendSmart</div>
+    <div class="navbar-links">
+      <a href="dashboard.html" class="active">📊 Dashboard</a>
+      <a href="add-transaction.html">➕ إضافة</a>
+      <a href="history.html">📋 السجل</a>
+      <a href="settings.html">⚙️ الإعدادات</a>
+      <button id="logoutBtn">خروج</button>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Summary Bar -->
+    <div class="summary-bar">
+      <div class="summary-item">
+        <div class="label">الدخل الشهري</div>
+        <div class="value" id="totalIncome">—</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">المصروف الشهر ده</div>
+        <div class="value danger" id="totalSpent">—</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">المتبقي</div>
+        <div class="value" id="totalRemaining">—</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">متوسط اليومي</div>
+        <div class="value warning" id="dailyAvg">—</div>
+      </div>
+    </div>
+
+    <!-- Month Comparison -->
+    <div class="comparison-card">
+      <div class="month-stat">
+        <div class="month-name" id="lastMonthName">الشهر اللي فات</div>
+        <div class="month-value" id="lastMonthTotal">—</div>
+      </div>
+      <div class="diff" id="comparisonDiff">—</div>
+      <div class="month-stat">
+        <div class="month-name" id="thisMonthName">الشهر ده</div>
+        <div class="month-value" id="thisMonthTotal">—</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>المصاريف بالفئة</h3>
+        <canvas id="donutChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>المصاريف اليومية (آخر 30 يوم)</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Budget Cards -->
+    <h3 style="margin-bottom: 15px; color: var(--text-muted);">الميزانية بالفئة</h3>
+    <div class="budget-grid" id="budgetGrid">
+      <div class="loading"><div class="spinner"></div><p>جاري التحميل...</p></div>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

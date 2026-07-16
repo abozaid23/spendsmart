@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpendSmart — السجل</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">💰 SpendSmart</div>
+    <div class="navbar-links">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="add-transaction.html">➕ إضافة</a>
+      <a href="history.html" class="active">📋 السجل</a>
+      <a href="settings.html">⚙️ الإعدادات</a>
+      <button id="logoutBtn">خروج</button>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <select id="filterCategory">
+        <option value="all">كل الفئات</option>
+        <option value="food">🍔 أكل</option>
+        <option value="transport">🚗 مواصلات</option>
+        <option value="shopping">🛍 تسوق</option>
+        <option value="housing">🏠 سكن</option>
+        <option value="health">💊 صحة</option>
+        <option value="entertainment">🎮 ترفيه</option>
+        <option value="other">📦 تاني</option>
+      </select>
+
+      <input type="date" id="filterFrom" placeholder="من" />
+      <input type="date" id="filterTo" placeholder="لحد" />
+      <button class="btn-primary" id="filterBtn" style="padding: 10px 20px;">بحث</button>
+      <button class="btn-primary" id="resetBtn" style="padding: 10px 20px; background: var(--card2);">إعادة</button>
+
+      <span class="total-range" id="rangeTotal"></span>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>الفئة</th>
+              <th>ملاحظة</th>
+              <th>المبلغ</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsBody">
+            <tr><td colspan="5" class="loading"><div class="spinner"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="hidden" style="
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: flex; justify-content: center; align-items: center; z-index: 999;">
+    <div class="form-card" style="width: 400px;">
+      <h3 style="margin-bottom: 20px; text-align: center;">✏️ تعديل المصروف</h3>
+
+      <div class="form-group">
+        <label>المبلغ</label>
+        <input type="number" id="editAmount" min="0" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label>الفئة</label>
+        <select id="editCategory">
+          <option value="food">🍔 أكل</option>
+          <option value="transport">🚗 مواصلات</option>
+          <option value="shopping">🛍 تسوق</option>
+          <option value="housing">🏠 سكن</option>
+          <option value="health">💊 صحة</option>
+          <option value="entertainment">🎮 ترفيه</option>
+          <option value="other">📦 تاني</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ملاحظة</label>
+        <input type="text" id="editNote" />
+      </div>
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="date" id="editDate" />
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <button class="btn-primary" id="saveEditBtn" style="flex: 1;">💾 حفظ</button>
+        <button class="btn-primary" id="cancelEditBtn" style="flex: 1; background: var(--card2);">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/history.js"></script>
+</body>
+</html>

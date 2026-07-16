@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpendSmart — الإعدادات</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">💰 SpendSmart</div>
+    <div class="navbar-links">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="add-transaction.html">➕ إضافة</a>
+      <a href="history.html">📋 السجل</a>
+      <a href="settings.html" class="active">⚙️ الإعدادات</a>
+      <button id="logoutBtn">خروج</button>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- الدخل الشهري -->
+    <div class="card" style="margin-bottom: 25px;">
+      <h3 style="margin-bottom: 20px;">💵 الدخل الشهري</h3>
+      <div class="setting-item">
+        <label>الدخل الشهري (EGP)</label>
+        <input type="number" id="income" placeholder="0" min="0" />
+      </div>
+    </div>
+
+    <!-- حدود الميزانية -->
+    <div class="card">
+      <h3 style="margin-bottom: 20px;">🎯 حدود الميزانية الشهرية</h3>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label>🍔 أكل</label>
+          <input type="number" id="budget-food" placeholder="0" min="0" />
+        </div>
+        <div class="setting-item">
+          <label>🚗 مواصلات</label>
+          <input type="number" id="budget-transport" placeholder="0" min="0" />
+        </div>
+        <div class="setting-item">
+          <label>🛍 تسوق</label>
+          <input type="number" id="budget-shopping" placeholder="0" min="0" />
+        </div>
+        <div class="setting-item">
+          <label>🏠 سكن</label>
+          <input type="number" id="budget-housing" placeholder="0" min="0" />
+        </div>
+        <div class="setting-item">
+          <label>💊 صحة</label>
+          <input type="number" id="budget-health" placeholder="0" min="0" />
+        </div>
+        <div class="setting-item">
+          <label>🎮 ترفيه</label>
+          <input type="number" id="budget-entertainment" placeholder="0" min="0" />
+        </div>
+        <div class="setting-item">
+          <label>📦 تاني</label>
+          <input type="number" id="budget-other" placeholder="0" min="0" />
+        </div>
+      </div>
+
+      <p style="color: var(--primary); text-align: center; display: none; margin-top: 15px;" id="successMsg">
+        ✅ تم الحفظ بنجاح!
+      </p>
+
+      <button class="save-btn" id="saveBtn">💾 حفظ الإعدادات</button>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>
